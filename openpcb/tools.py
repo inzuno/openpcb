@@ -241,7 +241,34 @@ def place_component(project: str, ref: str, x_mm: float, y_mm: float, rotation_d
     c = p.update_component(ref, x=x_mm, y=y_mm, rotation=rotation_deg % 360, locked=locked)
     p.save()
     _regen(p, keep_tracks=False)
-    return {"ref": c.ref, "x": c.x, "y": c.y, "rotation": c.rotation, "locked": c.locked}
+    res = {"ref": c.ref, "x": c.x, "y": c.y, "rotation": c.rotation, "locked": c.locked}
+    warnings = _placement_warnings(p, c)
+    if warnings:
+        res["warnings"] = warnings
+    return res
+
+
+def _placement_warnings(p: model.Project, c) -> list[str]:
+    """Chevauchement de courtyards ou sortie de carte pour le composant qui vient d'être placé."""
+    from .kicadlib import rotated_bbox
+    libs = ws().libs
+
+    def box(comp):
+        x0, y0, x1, y1 = rotated_bbox(libs.footprint(comp.footprint).bbox, comp.rotation)
+        return (comp.x + x0, comp.y + y0, comp.x + x1, comp.y + y1)
+
+    me = box(c)
+    out = []
+    b = p.board
+    if me[0] < 0 or me[1] < 0 or me[2] > b.width or me[3] > b.height:
+        out.append(f"{c.ref} dépasse du contour de la carte ({b.width} x {b.height} mm)")
+    for o in p.components.values():
+        if o.ref == c.ref or o.x is None:
+            continue
+        ob = box(o)
+        if me[0] < ob[2] and me[2] > ob[0] and me[1] < ob[3] and me[3] > ob[1]:
+            out.append(f"{c.ref} chevauche {o.ref} (courtyards)")
+    return out
 
 
 @tool
