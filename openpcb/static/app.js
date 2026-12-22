@@ -40,7 +40,8 @@ async function loadStatus() {
   pill.title = (k.problems || []).join("\n");
   $("#version").textContent = "v" + state.status.version;
   const ai = state.status.config.ai;
-  $("#ai-badge").textContent = ai.provider === "local" ? `IA locale : ${ai.local.model}` : `Claude : ${ai.claude.model}`;
+  $("#ai-badge").textContent = ai.provider === "local" ? `IA locale : ${ai.local.model}${ai.fallback_openwebui ? " (secours Open WebUI)" : ""}`
+    : ai.provider === "openwebui" ? `Open WebUI : ${ai.openwebui.model}` : `Claude : ${ai.claude.model}`;
   const jm = state.status.config.jlcpcb.mode;
   $("#order-mode").textContent = jm === "api" ? "Mode API JLCPCB (Paramètres)." : "Mode manuel : fichiers prêts + page de devis JLCPCB ouverte.";
 }
@@ -213,6 +214,7 @@ async function loadSettings() {
   $$("#settings [name]").forEach((el) => {
     const v = getPath(cfg, el.name);
     if (el.type === "radio") el.checked = el.value === v;
+    else if (el.type === "checkbox") el.checked = !!v;
     else el.value = v ?? "";
   });
   const k = state.status.kicad;
@@ -224,6 +226,7 @@ $("#settings").addEventListener("submit", async (e) => {
   const out = {};
   $$("#settings [name]").forEach((el) => {
     if (el.type === "radio") { if (el.checked) setPath(out, el.name, el.value); return; }
+    if (el.type === "checkbox") { setPath(out, el.name, el.checked); return; }
     setPath(out, el.name, el.type === "number" ? +el.value : el.value);
   });
   try { await post("/api/config", out); $("#settings-msg").textContent = "Enregistré ✔"; await loadSettings(); }

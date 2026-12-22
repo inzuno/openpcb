@@ -7,9 +7,11 @@ OpenPCB est un logiciel Windows (libre, MIT) qui ajoute une couche « IA + fabri
 
 - **Assistant intégré** : vous décrivez la carte (« ESP32 alimenté en USB-C avec un capteur I2C »),
   l'IA choisit les composants, câble le schéma, place, route et vérifie.
-- **Deux moteurs d'IA au choix**, dans les Paramètres :
+- **Trois moteurs d'IA au choix**, dans les Paramètres :
   - **Claude** (API Anthropic, clé personnelle) ;
-  - **modèle local** compatible OpenAI : Ollama, LM Studio, llama.cpp… (aucune donnée ne sort du réseau).
+  - **modèle local** compatible OpenAI : Ollama, LM Studio, llama.cpp… (aucune donnée ne sort du réseau) ;
+  - **votre Open WebUI à distance** (URL + clé API), pratique hors de chez soi. Une case permet de
+    basculer automatiquement sur Open WebUI quand le serveur local ne répond pas.
 - **Serveur MCP** : les 28 outils d'OpenPCB sont utilisables depuis Claude Desktop, Claude Code ou tout
   client MCP.
 - **Vrais fichiers KiCad** (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`) que vous pouvez retoucher dans KiCad.
@@ -40,6 +42,14 @@ OpenPCB est un logiciel Windows (libre, MIT) qui ajoute une couche « IA + fabri
      `claude-opus-5-5`.
    - **Local** : indiquez l'URL du serveur (ex. `http://localhost:11434/v1` pour Ollama) et le nom du modèle.
      Prenez un modèle qui sait appeler des outils (Qwen 3/4, Mistral Small…).
+   - **Open WebUI** :
+     1. indiquez l'adresse publique de votre Open WebUI (ex. `https://mon-domaine.fr`, OpenPCB ajoute
+        `/api` tout seul) ;
+     2. collez la clé API créée dans Open WebUI › Réglages › Compte › Clés API. Les clés API doivent être
+        autorisées par l'administrateur ;
+     3. indiquez le nom du modèle tel qu'Open WebUI l'affiche ;
+     4. en mode Local, cochez « Si injoignable, passer par Open WebUI » pour basculer automatiquement à
+        l'extérieur.
 4. Cliquez **Tester la connexion**.
 
 Les projets sont enregistrés dans `Documents\OpenPCB\<projet>`, la configuration dans

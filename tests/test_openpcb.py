@@ -100,3 +100,20 @@ def test_full_pipeline(kicad, libs, cfg, monkeypatch):
     out = fab.export_fabrication(proj, kicad, libs)
     assert any(f.endswith(".gtl") for f in out["gerber_files"])
     assert open(out["bom"], encoding="utf-8").readline().startswith("Comment,Designator")
+
+
+def test_openwebui_url():
+    from openpcb.ai import normalize_openwebui_url as n
+    assert n("mon-domaine.fr") == "https://mon-domaine.fr/api"
+    assert n("https://mon-domaine.fr/") == "https://mon-domaine.fr/api"
+    assert n("https://mon-domaine.fr/api/v1") == "https://mon-domaine.fr/api"
+    assert n("http://192.168.1.10:8080/api") == "http://192.168.1.10:8080/api"
+
+
+def test_parse_text_tool_calls():
+    from openpcb.ai import parse_text_tool_calls as p
+    calls, rest = p('Je cherche.\n<tool_call>{"name": "search_parts", "arguments": {"query": "10k"}}</tool_call>')
+    assert calls == [{"name": "search_parts", "arguments": {"query": "10k"}}] and rest == "Je cherche."
+    calls, _ = p("<function=connect><parameter=project>x</parameter><parameter=pins>[\"R1.1\"]</parameter></function>")
+    assert calls == [{"name": "connect", "arguments": {"project": "x", "pins": ["R1.1"]}}]
+    assert p("rien")[0] == []

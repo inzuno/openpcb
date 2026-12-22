@@ -137,6 +137,7 @@
           <legend>Intelligence artificielle</legend>
           <label class="inline"><input type="radio" name="ai.provider" value="claude"> Claude (API Anthropic)</label>
           <label class="inline"><input type="radio" name="ai.provider" value="local"> Modèle local (Ollama, LM Studio… compatible OpenAI)</label>
+          <label class="inline"><input type="radio" name="ai.provider" value="openwebui"> Mon Open WebUI à distance (URL + clé API)</label>
           <div class="cols">
             <div class="col">
               <h4>Claude</h4>
@@ -151,6 +152,14 @@
               <label>URL du serveur <input name="ai.local.base_url" placeholder="http://localhost:11434/v1"></label>
               <label>Modèle <input name="ai.local.model" placeholder="qwen3:latest"></label>
               <label>Clé (si exigée) <input name="ai.local.api_key" type="password" autocomplete="off"></label>
+              <label class="inline"><input type="checkbox" name="ai.fallback_openwebui"> Si injoignable (hors de chez moi), passer par Open WebUI</label>
+            </div>
+            <div class="col">
+              <h4>Open WebUI</h4>
+              <label>Adresse <input name="ai.openwebui.base_url" placeholder="https://mon-domaine.fr"></label>
+              <label>Clé API <input name="ai.openwebui.api_key" type="password" placeholder="sk-…" autocomplete="off"></label>
+              <label>Modèle <input name="ai.openwebui.model" placeholder="qwen4-64k:latest"></label>
+              <p class="muted">Clé : Open WebUI › Réglages › Compte › Clés API. Utilisez un modèle qui sait appeler des outils.</p>
             </div>
           </div>
           <button type="button" id="btn-test-ai">Tester la connexion</button> <span id="ai-test" class="muted"></span>

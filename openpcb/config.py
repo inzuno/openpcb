@@ -14,8 +14,11 @@ from pathlib import Path
 
 DEFAULTS: dict = {
     "ai": {
-        # "claude" (API Anthropic) ou "local" (serveur compatible OpenAI : Ollama, LM Studio, llama.cpp...)
+        # "claude" (API Anthropic), "local" (serveur compatible OpenAI : Ollama, LM Studio, llama.cpp...)
+        # ou "openwebui" (votre Open WebUI accessible par Internet : URL + clé API)
         "provider": "claude",
+        # en mode "local", basculer sur Open WebUI si le serveur local ne répond pas (hors de chez soi)
+        "fallback_openwebui": False,
         "claude": {
             "api_key": "",
             "model": "claude-opus-5-5",
@@ -25,6 +28,11 @@ DEFAULTS: dict = {
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",
             "model": "qwen3:latest",
+        },
+        "openwebui": {
+            "base_url": "",
+            "api_key": "",
+            "model": "",
         },
     },
     "jlcpcb": {
