@@ -226,6 +226,18 @@ def _run_openai_compat(conv: Conversation, user_text: str, cfg: dict, provider: 
             resp = client.chat.completions.create(model=ep["model"], messages=conv.openai_messages,
                                                   tools=tool_defs, tool_choice="auto", stream=False)
         except Exception as e:  # noqa: BLE001
+            import openai
+            if isinstance(e, openai.APIStatusError):
+                detail = ""
+                try:
+                    detail = e.response.json().get("detail") or e.response.text
+                except Exception:  # noqa: BLE001
+                    detail = e.response.text[:300]
+                hint = ""
+                if "model not found" in str(detail).lower():
+                    hint = (" — le modèle n'existe pas ou ce compte n'y a pas accès (Open WebUI : partagez le modèle "
+                            "avec l'utilisateur, ou utilisez une clé créée par un compte administrateur).")
+                raise RuntimeError(f"{ep['name']} a répondu {e.status_code} : {detail}{hint}") from e
             if fallback_ok and _is_unreachable(e):
                 emit(Event("text", text=f"Serveur local injoignable ({ep['base_url']}) : bascule sur Open WebUI."))
                 ep = _endpoint(cfg, "openwebui")
