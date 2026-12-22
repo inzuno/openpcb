@@ -1,0 +1,79 @@
+# Bibliothèque OpenPCB de composants standards.
+# Chaque entrée relie un symbole et une empreinte des bibliothèques officielles KiCad
+# à une référence LCSC (catalogue JLCPCB) pour l'assemblage.
+# basic: true  -> « Basic part » JLCPCB (pas de frais de chargement en assemblage)
+# Codes LCSC vérifiés avec jlcsearch (outil tests/verify_library.py).
+
+# ---------------------------------------------------------------- Résistances 0603
+- {id: R_0603_0R,   category: resistance, value: "0",    symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C21189, basic: true, description: "Résistance 0 Ω (strap) 0603"}
+- {id: R_0603_22R,  category: resistance, value: "22",   symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C23345, basic: true, description: "Résistance 22 Ω 1% 0603 (lignes USB)"}
+- {id: R_0603_100R, category: resistance, value: "100",  symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C22775, basic: true, description: "Résistance 100 Ω 1% 0603"}
+- {id: R_0603_220R, category: resistance, value: "220",  symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C22962, basic: true, description: "Résistance 220 Ω 1% 0603"}
+- {id: R_0603_330R, category: resistance, value: "330",  symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C23138, basic: true, description: "Résistance 330 Ω 1% 0603"}
+- {id: R_0603_470R, category: resistance, value: "470",  symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C23179, basic: true, description: "Résistance 470 Ω 1% 0603"}
+- {id: R_0603_1K,   category: resistance, value: "1k",   symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C21190, basic: true, description: "Résistance 1 kΩ 1% 0603"}
+- {id: R_0603_2K2,  category: resistance, value: "2.2k", symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C4190,  basic: true, description: "Résistance 2,2 kΩ 1% 0603"}
+- {id: R_0603_4K7,  category: resistance, value: "4.7k", symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C23162, basic: true, description: "Résistance 4,7 kΩ 1% 0603 (pull-up I2C)"}
+- {id: R_0603_5K1,  category: resistance, value: "5.1k", symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C23186, basic: true, description: "Résistance 5,1 kΩ 1% 0603 (CC USB-C)"}
+- {id: R_0603_10K,  category: resistance, value: "10k",  symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C25804, basic: true, description: "Résistance 10 kΩ 1% 0603"}
+- {id: R_0603_47K,  category: resistance, value: "47k",  symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C25819, basic: true, description: "Résistance 47 kΩ 1% 0603"}
+- {id: R_0603_100K, category: resistance, value: "100k", symbol: "Device:R", footprint: "Resistor_SMD:R_0603_1608Metric", lcsc: C25803, basic: true, description: "Résistance 100 kΩ 1% 0603"}
+
+# ---------------------------------------------------------------- Condensateurs
+- {id: C_0603_22P,  category: condensateur, value: "22pF",  symbol: "Device:C", footprint: "Capacitor_SMD:C_0603_1608Metric", lcsc: C1653,  basic: true, description: "Condensateur céramique 22 pF 50 V C0G 0603 (quartz)"}
+- {id: C_0603_10N,  category: condensateur, value: "10nF",  symbol: "Device:C", footprint: "Capacitor_SMD:C_0603_1608Metric", lcsc: C57112, basic: true, description: "Condensateur céramique 10 nF 50 V X7R 0603"}
+- {id: C_0603_100N, category: condensateur, value: "100nF", symbol: "Device:C", footprint: "Capacitor_SMD:C_0603_1608Metric", lcsc: C14663, basic: true, description: "Condensateur céramique 100 nF 50 V X7R 0603 (découplage)"}
+- {id: C_0603_1U,   category: condensateur, value: "1uF",   symbol: "Device:C", footprint: "Capacitor_SMD:C_0603_1608Metric", lcsc: C15849, basic: true, description: "Condensateur céramique 1 µF 0603"}
+- {id: C_0603_4U7,  category: condensateur, value: "4.7uF", symbol: "Device:C", footprint: "Capacitor_SMD:C_0603_1608Metric", lcsc: C19666, basic: true, description: "Condensateur céramique 4,7 µF 0603"}
+- {id: C_0805_10U,  category: condensateur, value: "10uF",  symbol: "Device:C", footprint: "Capacitor_SMD:C_0805_2012Metric", lcsc: C15850, basic: true, description: "Condensateur céramique 10 µF 0805"}
+- {id: C_0805_22U,  category: condensateur, value: "22uF",  symbol: "Device:C", footprint: "Capacitor_SMD:C_0805_2012Metric", lcsc: C45783, basic: true, description: "Condensateur céramique 22 µF 0805"}
+
+# ---------------------------------------------------------------- LED / diodes
+- {id: LED_0603_RED,    category: led, value: "Rouge", symbol: "Device:LED", footprint: "LED_SMD:LED_0603_1608Metric", lcsc: C2286,  basic: true, description: "LED rouge 0603 (broche 1 = K, 2 = A)"}
+- {id: LED_0603_GREEN,  category: led, value: "Verte", symbol: "Device:LED", footprint: "LED_SMD:LED_0603_1608Metric", lcsc: C72043, basic: false, description: "LED verte 0603"}
+- {id: LED_0603_BLUE,   category: led, value: "Bleue", symbol: "Device:LED", footprint: "LED_SMD:LED_0603_1608Metric", lcsc: C72041, basic: false, description: "LED bleue 0603"}
+- {id: LED_0603_YELLOW, category: led, value: "Jaune", symbol: "Device:LED", footprint: "LED_SMD:LED_0603_1608Metric", lcsc: C72038, basic: false, description: "LED jaune 0603"}
+- {id: D_1N4148W, category: diode, value: "1N4148W", symbol: "Device:D",          footprint: "Diode_SMD:D_SOD-123", lcsc: C81598, basic: true, description: "Diode signal 1N4148W SOD-123"}
+- {id: D_SS34,    category: diode, value: "SS34",    symbol: "Device:D_Schottky",  footprint: "Diode_SMD:D_SMA",     lcsc: C8678,  basic: true, description: "Diode Schottky 3 A 40 V SMA"}
+- {id: D_M7,      category: diode, value: "M7",      symbol: "Device:D",           footprint: "Diode_SMD:D_SMA",     lcsc: C95872, basic: true, description: "Diode redressement 1 A 1000 V SMA (1N4007)"}
+
+# ---------------------------------------------------------------- Transistors
+- {id: Q_MMBT3904, category: transistor, value: "MMBT3904", symbol: "Transistor_BJT:MMBT3904", footprint: "Package_TO_SOT_SMD:SOT-23", lcsc: C20526, basic: true, description: "NPN 40 V 200 mA SOT-23"}
+- {id: Q_MMBT3906, category: transistor, value: "MMBT3906", symbol: "Transistor_BJT:MMBT3906", footprint: "Package_TO_SOT_SMD:SOT-23", lcsc: C2143,  basic: false, description: "PNP 40 V 200 mA SOT-23"}
+- {id: Q_AO3400A,  category: transistor, value: "AO3400A",  symbol: "Transistor_FET:AO3400A",  footprint: "Package_TO_SOT_SMD:SOT-23", lcsc: C20917, basic: true, description: "MOSFET N 30 V 5,7 A SOT-23 (commande logique)"}
+- {id: Q_AO3401A,  category: transistor, value: "AO3401A",  symbol: "Transistor_FET:AO3401A",  footprint: "Package_TO_SOT_SMD:SOT-23", lcsc: C15127, basic: true, description: "MOSFET P 30 V 4 A SOT-23"}
+- {id: Q_2N7002,   category: transistor, value: "2N7002",   symbol: "Transistor_FET:2N7002",   footprint: "Package_TO_SOT_SMD:SOT-23", lcsc: C8545,  basic: true, description: "MOSFET N 60 V 300 mA SOT-23"}
+
+# ---------------------------------------------------------------- Alimentation
+- {id: U_AMS1117_3V3, category: alimentation, value: "AMS1117-3.3", symbol: "Regulator_Linear:AMS1117-3.3", footprint: "Package_TO_SOT_SMD:SOT-223-3_TabPin2", lcsc: C6186, basic: true, description: "Régulateur LDO 3,3 V 1 A SOT-223 (broches GND, VO, VI)"}
+- {id: U_AMS1117_5V,  category: alimentation, value: "AMS1117-5.0", symbol: "Regulator_Linear:AMS1117-5.0", footprint: "Package_TO_SOT_SMD:SOT-223-3_TabPin2", lcsc: C6187, basic: true, description: "Régulateur LDO 5 V 1 A SOT-223"}
+- {id: U_L78M05_DPAK, category: alimentation, value: "L78M05", symbol: "Regulator_Linear:L7805", footprint: "Package_TO_SOT_SMD:TO-252-2", lcsc: C58069, basic: true, description: "Régulateur 5 V 500 mA DPAK, entrée jusqu'à 35 V (broches 1 IN, 2 GND, 3 OUT)"}
+- {id: F_PTC_1206_250MA, category: alimentation, value: "250mA", symbol: "Device:Polyfuse", footprint: "Fuse:Fuse_1206_3216Metric", lcsc: C70069, basic: false, description: "Fusible réarmable 1206, maintien 250 mA, déclenche 500 mA, 24 V"}
+- {id: U_USBLC6, category: alimentation, value: "USBLC6-2SC6", symbol: "Power_Protection:USBLC6-2SC6", footprint: "Package_TO_SOT_SMD:SOT-23-6", lcsc: C7519, basic: false, description: "Protection ESD USB SOT-23-6"}
+
+# ---------------------------------------------------------------- Microcontrôleurs / modules
+- {id: U_ESP32_WROOM_32E, category: mcu, value: "ESP32-WROOM-32E", symbol: "RF_Module:ESP32-WROOM-32E", footprint: "RF_Module:ESP32-WROOM-32E", lcsc: C701341, basic: false, description: "Module Wi-Fi/BT ESP32 4 Mo"}
+- {id: U_ATMEGA328P_AU, category: mcu, value: "ATmega328P-AU", symbol: "MCU_Microchip_ATmega:ATmega328P-A", footprint: "Package_QFP:TQFP-32_7x7mm_P0.8mm", lcsc: C14877, basic: false, description: "MCU AVR 8 bits (Arduino Uno) TQFP-32"}
+- {id: U_RP2040, category: mcu, value: "RP2040", symbol: "MCU_RaspberryPi:RP2040", footprint: "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm", lcsc: C2040, basic: false, description: "MCU Raspberry Pi RP2040 QFN-56 (flash externe requise)"}
+- {id: U_STM32F103C8T6, category: mcu, value: "STM32F103C8T6", symbol: "MCU_ST_STM32F1:STM32F103C8Tx", footprint: "Package_QFP:LQFP-48_7x7mm_P0.5mm", lcsc: C8734, basic: false, description: "MCU ARM Cortex-M3 72 MHz LQFP-48 (Blue Pill)"}
+- {id: U_CH340C, category: interface, value: "CH340C", symbol: "Interface_USB:CH340C", footprint: "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", lcsc: C84681, basic: false, description: "Convertisseur USB-série, quartz intégré, SOIC-16"}
+- {id: U_W25Q32JVSS, category: memoire, value: "W25Q32JVSS", symbol: "Memory_Flash:W25Q32JVSS", footprint: "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm", lcsc: C179173, basic: false, description: "Flash SPI 32 Mbit SOIC-8"}
+- {id: U_NE555, category: analogique, value: "NE555", symbol: "Timer:NE555D", footprint: "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", lcsc: C7593, basic: false, description: "Temporisateur 555 SOIC-8"}
+- {id: U_LM358, category: analogique, value: "LM358", symbol: "Amplifier_Operational:LM358", footprint: "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", lcsc: C7950, basic: true, description: "Double ampli op SOIC-8 (3 unités : A, B, alim)"}
+
+# ---------------------------------------------------------------- Quartz
+- {id: Y_16MHZ_3225, category: quartz, value: "16MHz", symbol: "Device:Crystal_GND24", footprint: "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", lcsc: C13738, basic: true, description: "Quartz 16 MHz 3225 (ATmega)"}
+- {id: Y_12MHZ_3225, category: quartz, value: "12MHz", symbol: "Device:Crystal_GND24", footprint: "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", lcsc: C9002,  basic: true, description: "Quartz 12 MHz 3225 (RP2040)"}
+- {id: Y_8MHZ_5032,  category: quartz, value: "8MHz",  symbol: "Device:Crystal", footprint: "Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm", lcsc: C115962, basic: true, description: "Quartz 8 MHz 5032 2 broches (STM32)"}
+
+# ---------------------------------------------------------------- Connecteurs / interrupteurs
+- {id: J_USB_C_16P, category: connecteur, value: "USB-C", symbol: "Connector:USB_C_Receptacle_USB2.0_16P", footprint: "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", lcsc: C165948, basic: false, description: "Embase USB-C USB 2.0 16 broches HRO TYPE-C-31-M-12"}
+- {id: J_HDR_1X02, category: connecteur, value: "Conn_01x02", symbol: "Connector_Generic:Conn_01x02", footprint: "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", lcsc: C5360898, basic: false, description: "Barrette mâle 2 broches 2,54 mm"}
+- {id: J_HDR_1X04, category: connecteur, value: "Conn_01x04", symbol: "Connector_Generic:Conn_01x04", footprint: "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", lcsc: C2905435, basic: false, description: "Barrette mâle 4 broches 2,54 mm (I2C)"}
+- {id: J_HDR_1X06, category: connecteur, value: "Conn_01x06", symbol: "Connector_Generic:Conn_01x06", footprint: "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", lcsc: C53200691, basic: false, description: "Barrette mâle 6 broches 2,54 mm (FTDI/UART)"}
+- {id: J_JST_XH_2P, category: connecteur, value: "XH 2P", symbol: "Connector_Generic:Conn_01x02", footprint: "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", lcsc: C158012, basic: false, description: "Connecteur JST XH 2 broches 2,50 mm"}
+- {id: J_JST_PH_2P, category: connecteur, value: "PH 2P", symbol: "Connector_Generic:Conn_01x02", footprint: "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal", lcsc: C173752, basic: false, description: "Connecteur JST PH 2 broches (batterie LiPo)"}
+- {id: J_BORNIER_2P, category: connecteur, value: "Bornier 2P", symbol: "Connector:Screw_Terminal_01x02", footprint: "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", lcsc: C8465, basic: false, description: "Bornier à vis 2 points 5,08 mm"}
+- {id: SW_TACT_SMD, category: interrupteur, value: "TS-1187A", symbol: "Switch:SW_Push", footprint: "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", lcsc: C318884, basic: true, description: "Bouton poussoir CMS 5,1 x 5,1 mm"}
+- {id: K_SRD_5V, category: relais, value: "SRD-05VDC-SL-C", symbol: "Relay:SANYOU_SRD_Form_C", footprint: "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C", lcsc: C35449, basic: false, description: "Relais 5 V 10 A inverseur (bobine via transistor + diode de roue libre)"}
+- {id: S_DHT11, category: capteur, value: "DHT11", symbol: "Sensor:DHT11", footprint: "Sensor:Aosong_DHT11_5.5x12.0_P2.54mm", lcsc: "", basic: false, description: "Capteur température/humidité DHT11 (à souder à la main)"}

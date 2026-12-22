@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPCB</title>
+<link rel="stylesheet" href="/static/app.css">
+<script>window.OPENPCB_TOKEN = "__TOKEN__"; window.OPENPCB_VERSION = "__VERSION__";</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">⬢</span> OpenPCB <small id="version"></small></div>
+    <button class="primary wide" id="btn-new">+ Nouveau projet</button>
+    <div class="section-title">Projets</div>
+    <ul id="project-list" class="project-list"></ul>
+    <div class="sidebar-foot">
+      <button class="ghost wide" data-view="library">Bibliothèque</button>
+      <button class="ghost wide" data-view="settings">Paramètres</button>
+      <div id="kicad-status" class="status-pill">KiCad…</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ======================= projet -->
+    <section id="view-project" class="view hidden">
+      <header class="topbar">
+        <div>
+          <h1 id="p-name"></h1>
+          <div id="p-desc" class="muted"></div>
+        </div>
+        <nav class="tabs">
+          <button data-tab="chat" class="active">Assistant</button>
+          <button data-tab="board">Carte</button>
+          <button data-tab="parts">Composants</button>
+          <button data-tab="fab">Fabrication</button>
+        </nav>
+      </header>
+
+      <div class="tab" id="tab-chat">
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-form">
+          <textarea id="chat-input" rows="3" placeholder="Décrivez votre carte : « Une carte ESP32 alimentée en USB-C avec un capteur I2C et deux LED »…"></textarea>
+          <div class="chat-actions">
+            <span id="ai-badge" class="badge"></span>
+            <button type="button" class="ghost" id="chat-reset">Nouvelle conversation</button>
+            <button type="submit" class="primary" id="chat-send">Envoyer</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tab hidden" id="tab-board">
+        <div class="toolbar">
+          <button data-act="generate_kicad">Générer KiCad</button>
+          <button data-act="auto_place">Placement auto</button>
+          <button data-act="autoroute">Routage auto</button>
+          <button data-act="run_erc">ERC</button>
+          <button data-act="run_drc">DRC</button>
+          <button data-act="open_in_kicad">Ouvrir dans KiCad</button>
+        </div>
+        <div class="board-wrap"><div id="board-svg" class="board-svg"></div></div>
+        <pre id="board-report" class="report"></pre>
+      </div>
+
+      <div class="tab hidden" id="tab-parts">
+        <div class="toolbar"><span class="muted" id="board-info"></span></div>
+        <table class="grid">
+          <thead><tr><th>Réf.</th><th>Valeur</th><th>Empreinte</th><th>LCSC</th><th>Position</th></tr></thead>
+          <tbody id="parts-body"></tbody>
+        </table>
+        <h3>Nets</h3>
+        <table class="grid">
+          <thead><tr><th>Net</th><th>Broches</th></tr></thead>
+          <tbody id="nets-body"></tbody>
+        </table>
+      </div>
+
+      <div class="tab hidden" id="tab-fab">
+        <div class="cards">
+          <div class="card">
+            <h3>1. Contrôle JLCPCB</h3>
+            <p class="muted">DRC aux capacités JLCPCB, routage complet, codes LCSC, pièces Extended.</p>
+            <button data-act="check_jlcpcb" class="primary">Vérifier</button>
+          </div>
+          <div class="card">
+            <h3>2. Fichiers de fabrication</h3>
+            <p class="muted">ZIP Gerber + perçages, BOM et CPL au format JLCPCB.</p>
+            <button data-act="export_fabrication" class="primary">Exporter</button>
+          </div>
+          <div class="card">
+            <h3>3. Commander</h3>
+            <p class="muted" id="order-mode"></p>
+            <label class="inline"><input type="checkbox" id="order-assembly"> avec assemblage (PCBA)</label>
+            <button id="btn-order" class="accent">Envoyer à JLCPCB</button>
+          </div>
+        </div>
+        <h3>Fichiers</h3>
+        <ul id="fab-files" class="files"></ul>
+        <pre id="fab-report" class="report"></pre>
+      </div>
+    </section>
+
+    <!-- ======================= accueil -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1>OpenPCB</h1>
+        <p>Concevez un circuit imprimé en le décrivant, vérifiez-le avec KiCad et envoyez-le à JLCPCB.</p>
+        <ol class="steps">
+          <li>Créez un projet (bouton à gauche).</li>
+          <li>Décrivez la carte à l'assistant : il choisit les composants, câble le schéma, place et route.</li>
+          <li>Contrôlez, exportez les Gerber, commandez.</li>
+        </ol>
+        <p class="muted">Serveur MCP : ajoutez <code>openpcb-mcp.exe</code> (dossier d'installation) dans Claude Desktop ou Claude Code pour piloter OpenPCB depuis votre client IA.</p>
+      </div>
+    </section>
+
+    <!-- ======================= bibliothèque -->
+    <section id="view-library" class="view hidden">
+      <header class="topbar"><h1>Bibliothèque de composants</h1></header>
+      <div class="toolbar">
+        <input id="lib-q" placeholder="Rechercher (ex. 10k, LDO, usb-c)…">
+        <select id="lib-cat"><option value="">Toutes catégories</option></select>
+        <label class="inline"><input type="checkbox" id="lib-basic"> Basic JLCPCB uniquement</label>
+        <button id="lib-lcsc">Chercher sur LCSC</button>
+      </div>
+      <table class="grid">
+        <thead><tr><th>Identifiant</th><th>Valeur</th><th>Description</th><th>Empreinte</th><th>LCSC</th><th></th></tr></thead>
+        <tbody id="lib-body"></tbody>
+      </table>
+    </section>
+
+    <!-- ======================= paramètres -->
+    <section id="view-settings" class="view hidden">
+      <header class="topbar"><h1>Paramètres</h1></header>
+      <form id="settings" class="settings">
+        <fieldset>
+          <legend>Intelligence artificielle</legend>
+          <label class="inline"><input type="radio" name="ai.provider" value="claude"> Claude (API Anthropic)</label>
+          <label class="inline"><input type="radio" name="ai.provider" value="local"> Modèle local (Ollama, LM Studio… compatible OpenAI)</label>
+          <div class="cols">
+            <div class="col">
+              <h4>Claude</h4>
+              <label>Clé API <input name="ai.claude.api_key" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+              <label>Modèle <input name="ai.claude.model"></label>
+              <label>Effort
+                <select name="ai.claude.effort"><option>low</option><option>medium</option><option>high</option><option>xhigh</option></select>
+              </label>
+            </div>
+            <div class="col">
+              <h4>Local</h4>
+              <label>URL du serveur <input name="ai.local.base_url" placeholder="http://localhost:11434/v1"></label>
+              <label>Modèle <input name="ai.local.model" placeholder="qwen3:latest"></label>
+              <label>Clé (si exigée) <input name="ai.local.api_key" type="password" autocomplete="off"></label>
+            </div>
+          </div>
+          <button type="button" id="btn-test-ai">Tester la connexion</button> <span id="ai-test" class="muted"></span>
+        </fieldset>
+        <fieldset>
+          <legend>JLCPCB</legend>
+          <label class="inline"><input type="radio" name="jlcpcb.mode" value="manuel"> Manuel : fichiers prêts + ouverture de la page de devis</label>
+          <label class="inline"><input type="radio" name="jlcpcb.mode" value="api"> API JLCPCB (accès sur demande sur api.jlcpcb.com)</label>
+          <div class="cols">
+            <div class="col">
+              <h4>Identifiants API</h4>
+              <label>URL de l'API <input name="jlcpcb.api.base_url"></label>
+              <label>App ID <input name="jlcpcb.api.app_id"></label>
+              <label>Access key <input name="jlcpcb.api.access_key" type="password" autocomplete="off"></label>
+              <label>Secret key <input name="jlcpcb.api.secret_key" type="password" autocomplete="off"></label>
+            </div>
+            <div class="col">
+              <h4>Options par défaut</h4>
+              <label>Quantité <input name="jlcpcb.options.quantity" type="number" min="1"></label>
+              <label>Couleur
+                <select name="jlcpcb.options.color"><option>green</option><option>black</option><option>blue</option><option>red</option><option>white</option><option>yellow</option><option>purple</option></select>
+              </label>
+              <label>Finition <select name="jlcpcb.options.surface_finish"><option>HASL(with lead)</option><option>LeadFree HASL</option><option>ENIG</option></select></label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>KiCad et routage</legend>
+          <p class="muted" id="kicad-detail"></p>
+          <label>Dossier d'installation KiCad (vide = auto) <input name="kicad.install_dir" placeholder="C:\Program Files\KiCad\10.0"></label>
+          <label>Freerouting (vide = téléchargement automatique) <input name="freerouting.jar"></label>
+          <label>Passes de routage <input name="freerouting.passes" type="number" min="1" max="200"></label>
+          <label>Dossier des projets <input name="projects_dir"></label>
+        </fieldset>
+        <div class="toolbar"><button type="submit" class="primary">Enregistrer</button> <span id="settings-msg" class="muted"></span></div>
+        <p class="muted" id="config-path"></p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg-new">
+  <form method="dialog" id="form-new">
+    <h3>Nouveau projet</h3>
+    <label>Nom (lettres, chiffres, - et _) <input name="name" required pattern="[A-Za-z0-9_\-]{1,60}"></label>
+    <label>Description <input name="description"></label>
+    <div class="cols">
+      <label>Largeur (mm) <input name="width_mm" type="number" value="50" step="0.5"></label>
+      <label>Hauteur (mm) <input name="height_mm" type="number" value="40" step="0.5"></label>
+      <label>Couches <select name="layers"><option>2</option><option>1</option><option>4</option></select></label>
+    </div>
+    <div class="toolbar"><button value="cancel" formnovalidate>Annuler</button><button value="ok" class="primary">Créer</button></div>
+  </form>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

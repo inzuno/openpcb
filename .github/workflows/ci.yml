@@ -1,0 +1,37 @@
+name: Tests (KiCad 10)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0
+      options: --user root
+    env:
+      OPENPCB_KICAD_TESTS: "1"
+      OPENPCB_ROUTE_TESTS: "1"
+      OPENPCB_HOME: /tmp/openpcb-home
+    steps:
+      - name: Outils système
+        run: apt-get update && apt-get install -y --no-install-recommends python3-venv python3-pip git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Dépendances Python
+        run: |
+          python3 -m venv /opt/venv
+          /opt/venv/bin/pip install -e ".[dev]"
+      - name: Diagnostic
+        run: /opt/venv/bin/python -m openpcb doctor
+      - name: Tests (génération, ERC, DRC, routage Freerouting, export Gerber)
+        run: /opt/venv/bin/python -m pytest -v
+      - name: Fichiers de l'exemple
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exemple-esp32
+          path: /tmp/pytest-of-*/**/esp32_usb/
+          if-no-files-found: ignore

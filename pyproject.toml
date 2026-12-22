@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openpcb"
+version = "0.1.0"
+description = "Conception de circuits imprimés assistée par IA au-dessus de KiCad, avec serveur MCP et export JLCPCB"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "inzuno" }]
+keywords = ["kicad", "pcb", "gerber", "jlcpcb", "mcp", "ai", "electronics"]
+dependencies = [
+    "anthropic>=2.20",
+    "openai>=1.40",
+    "mcp>=2.0",
+    "pyyaml>=6",
+    "starlette>=0.37",
+    "uvicorn>=0.30",
+    "pywebview>=5; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx"]
+build = ["pyinstaller>=6.10"]
+
+[project.scripts]
+openpcb = "openpcb.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["openpcb*"]
+
+[tool.setuptools.package-data]
+openpcb = ["static/*", "library/*.yaml", "kicad_scripts/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
