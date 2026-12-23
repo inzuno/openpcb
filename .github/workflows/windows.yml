@@ -28,7 +28,15 @@ jobs:
           dist\OpenPCB\openpcb-mcp.exe doctor
           dist\OpenPCB\openpcb-mcp.exe --help
       - name: Test de démarrage de l'interface (OpenPCB.exe)
+        timeout-minutes: 5
         run: powershell -ExecutionPolicy Bypass -File packaging\smoke_gui.ps1
+      - name: Capture du test de démarrage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-demarrage
+          path: dist/smoke/
+          if-no-files-found: ignore
       - name: Version
         shell: bash
         run: |
