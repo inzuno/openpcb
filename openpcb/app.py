@@ -5,6 +5,7 @@ import json
 import queue
 import secrets
 import socket
+import sys
 import threading
 import webbrowser
 from pathlib import Path
@@ -191,24 +192,51 @@ def _free_port(preferred: int = 8765) -> int:
     return preferred
 
 
+def _setup_logging() -> Path:
+    """Journal dans %APPDATA%\\OpenPCB\\openpcb.log ; indispensable pour l'exe sans console
+    (sys.stdout / sys.stderr valent None : uvicorn planterait en voulant y écrire)."""
+    import logging
+    log = config_mod.config_dir() / "openpcb.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    if sys.stdout is None or sys.stderr is None:
+        stream = open(log, "a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stdout or stream
+        sys.stderr = sys.stderr or stream
+    logging.basicConfig(level=logging.INFO, filename=str(log), encoding="utf-8",
+                        format="%(asctime)s %(levelname)s %(name)s : %(message)s", force=True)
+    return log
+
+
 def serve(open_window: bool = True, port: int | None = None):
+    import logging
+
     import uvicorn
 
+    log_file = _setup_logging()
+    logger = logging.getLogger("openpcb")
     port = port or _free_port()
     url = f"http://127.0.0.1:{port}/"
-    server = uvicorn.Server(uvicorn.Config(build_app(), host="127.0.0.1", port=port, log_level="warning"))
+    logger.info("Démarrage OpenPCB %s sur %s", __version__, url)
+    server = uvicorn.Server(uvicorn.Config(build_app(), host="127.0.0.1", port=port, log_level="warning",
+                                           log_config=None, use_colors=False))
     if not open_window:
         print(f"OpenPCB : {url}")
         server.run()
         return
     th = threading.Thread(target=server.run, daemon=True)
     th.start()
+    for _ in range(100):                      # attendre que le serveur réponde avant d'ouvrir la fenêtre
+        if server.started:
+            break
+        threading.Event().wait(0.1)
     try:
         import webview  # pywebview (fenêtre native Windows / WebView2)
-    except ImportError:
-        webbrowser.open(url)
-        th.join()
+        webview.create_window("OpenPCB", url, width=1400, height=900, min_size=(1000, 650))
+        webview.start()
+        server.should_exit = True
         return
-    webview.create_window("OpenPCB", url, width=1400, height=900, min_size=(1000, 650))
-    webview.start()
-    server.should_exit = True
+    except Exception:  # noqa: BLE001 - WebView2 absent, pythonnet manquant... : repli sur le navigateur
+        logger.exception("Fenêtre native indisponible, ouverture dans le navigateur")
+    webbrowser.open(url)
+    logger.info("Interface ouverte dans le navigateur ; journal : %s", log_file)
+    th.join()
