@@ -27,6 +27,8 @@ jobs:
         run: |
           dist\OpenPCB\openpcb-mcp.exe doctor
           dist\OpenPCB\openpcb-mcp.exe --help
+      - name: Test de démarrage de l'interface (OpenPCB.exe)
+        run: powershell -ExecutionPolicy Bypass -File packaging\smoke_gui.ps1
       - name: Version
         shell: bash
         run: |
