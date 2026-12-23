@@ -231,7 +231,13 @@ def serve(open_window: bool = True, port: int | None = None):
         threading.Event().wait(0.1)
     try:
         import webview  # pywebview (fenêtre native Windows / WebView2)
-        webview.create_window("OpenPCB", url, width=1400, height=900, min_size=(1000, 650))
+        w, h = 1400, 900
+        try:                                   # adapter à l'écran (portables 1366 x 768...)
+            scr = webview.screens[0]
+            w, h = min(w, int(scr.width * 0.92)), min(h, int(scr.height * 0.88))
+        except Exception:  # noqa: BLE001
+            pass
+        webview.create_window("OpenPCB", url, width=w, height=h, min_size=(min(1000, w), min(650, h)))
         webview.start()
         server.should_exit = True
         return
