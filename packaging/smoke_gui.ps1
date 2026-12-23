@@ -14,6 +14,7 @@ while ((Get-Date) -lt $deadline) {
   } catch {}
   if ($ok) { break }
 }
+if ($ok) { Start-Sleep -Seconds 12 }
 # capture d'ecran du bureau (boite d'erreur eventuelle)
 try {
   Add-Type -AssemblyName System.Windows.Forms, System.Drawing
